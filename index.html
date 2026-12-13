@@ -370,9 +370,60 @@
             .file-name-tree { max-width: 200px; }
         }
     </style>
+
+    <!-- Team Geomira designsystem -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/700.css">
+    <style>
+        :root { --gm: #7030a0; --gm6: #5f2789; --gm7: #4c1f6e; --gi: #6f74b7; --gl: #b5acd4; --gl50: #f5f3fb; --gl100: #ece8f7;
+                --i9: #161327; --i7: #3b3752; --i5: #6b6782; --i4: #8f8ba5; --ln: #e6e3ef; --ln2: #d6d1e6;
+                --shs: 0 1px 3px rgba(22,19,39,.08), 0 1px 2px rgba(22,19,39,.04); --shm: 0 8px 24px -8px rgba(22,19,39,.18); --ring: 0 0 0 3px rgba(112,48,160,.22); }
+        body { background: #f6f5fa !important; color: var(--i9) !important; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1280px !important; }
+        .gm-top { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 22px; background: #fff; border: 1px solid var(--ln); border-radius: 16px; box-shadow: var(--shs); }
+        .gm-top img { width: 38px; height: 38px; }
+        .gm-top b { font-size: 1.06rem; letter-spacing: -.02em; } .gm-top b span { color: var(--gm); }
+        .gm-top small { display: block; font-size: .72rem; color: var(--i5); }
+        .gm-top .gm-note { margin-left: auto; font-size: .78rem; color: var(--i5); background: var(--gl50); border: 1px solid var(--gl100); padding: .3rem .7rem; border-radius: 999px; }
+        .header { text-align: left !important; }
+        .header h1 { background: none !important; -webkit-background-clip: initial !important; color: var(--i9) !important; font-size: 1.6rem !important; letter-spacing: -.025em; }
+        .header h1 i { color: var(--gm); }
+        .header p { color: var(--i5) !important; }
+        .search-bar { border: 1px solid var(--ln); border-radius: 14px !important; box-shadow: var(--shs) !important; }
+        .search-bar i { color: var(--gi) !important; }
+        .search-bar button { background: linear-gradient(180deg,#7b3bad,var(--gm)) !important; border-radius: 10px !important; font-weight: 600; }
+        .search-bar button#clearSearchBtn, .search-bar button#expandAllBtn { background: #fff !important; color: var(--i7) !important; border: 1px solid var(--ln2) !important; }
+        .dropzone { border: 2px dashed var(--ln2) !important; border-radius: 16px !important; background: linear-gradient(180deg,#fff,var(--gl50)) !important; }
+        .dropzone.drag-over, .dropzone:hover { border-color: var(--gm) !important; background: var(--gl50) !important; }
+        .dropzone i { color: var(--gm) !important; }
+        .btn-select { background: linear-gradient(180deg,#7b3bad,var(--gm)) !important; border-radius: 10px !important; font-weight: 600; box-shadow: 0 4px 12px -4px rgba(112,48,160,.55); }
+        .status-area, .tree-container { background: #fff !important; border: 1px solid var(--ln) !important; border-radius: 14px !important; box-shadow: var(--shs) !important; }
+        .progress-fill { background: linear-gradient(90deg,var(--gm),var(--gi)) !important; }
+        .tree-item:hover, .file-item-tree:hover { background: var(--gl50) !important; }
+        .tree-icon { color: #e8a33d; }
+        .file-item-tree { border-radius: 10px !important; border: 1px solid var(--ln); background: #fff !important; }
+        .action-btn { border-radius: 8px !important; font-weight: 600; }
+        .action-btn.view { background: var(--gl50) !important; color: var(--gm7) !important; }
+        .action-btn.download { background: #e7f6f1 !important; color: #0b7d5e !important; }
+        .action-btn.copy { background: #ecedf8 !important; color: #3f4596 !important; }
+        .action-btn.delete { background: #fef2f2 !important; color: #b91c1c !important; }
+        .badge { background: var(--gl50) !important; color: var(--gm7) !important; }
+        .toast { background: #1d1a2e !important; border-radius: 12px !important; }
+        .modal-content-preview { border-radius: 18px !important; }
+        .btn-select { color: #fff !important; display: inline-flex !important; align-items: center; gap: .5rem; }
+        .btn-select i { font-size: 1rem !important; color: #fff !important; margin: 0 !important; }
+        .dropzone small { display: block; margin: 4px 0 14px; color: var(--i5); }
+        .dropzone p { color: var(--i7) !important; font-weight: 600; }
+    </style>
 </head>
 <body>
 <div class="container">
+    <div class="gm-top">
+        <img src="assets/geomira-mark.png" alt="">
+        <div><b>NCC <span>Arkiv</span></b><small>Team Geomira AB</small></div>
+        <span class="gm-note">Listan sparas i den här webbläsaren</span>
+    </div>
     <div class="header">
         <h1><i class="fas fa-cloud-upload-alt"></i> Cloudinary Arkiv</h1>
         <p>Ladda upp → Organisera efter datum → Visa, kopiera, ladda ner eller ta bort</p>
@@ -428,8 +479,8 @@
     const CLOUD_NAME = "dc1zqri3o";
     const UPLOAD_PRESET = "ncc_nordic";
     const FOLDER = "underlag";
-    const API_KEY = "725351489155421";
-    const API_SECRET = "22W8BZheLQtKAw7LEayY1S60Ky4";
+    // SÄKERHET: API-nyckel och API-hemlighet har tagits bort. En hemlighet får aldrig ligga i en publik webbsida.
+    // Permanent borttagning görs i Cloudinarys konsol (Media Library).
     // ==========================================================================
 
     // DOM-element
@@ -531,36 +582,17 @@
         return hashHex;
     }
 
-    // Ta bort fil från Cloudinary
+    // Ta bort fil: tas bort ur listan här. Permanent radering i Cloudinary kräver inloggning i Cloudinarys konsol
+    // (den tidigare lösningen krävde en hemlig nyckel i webbläsaren, vilket inte är säkert).
     async function deleteFromCloudinary(publicId) {
-        try {
-            const timestamp = Math.floor(Date.now() / 1000);
-            const signatureInput = `public_id=${publicId}&timestamp=${timestamp}${API_SECRET}`;
-            const signature = await sha1(signatureInput);
-            
-            const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/destroy`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    public_id: publicId,
-                    api_key: API_KEY,
-                    timestamp: timestamp,
-                    signature: signature
-                })
-            });
-            const data = await response.json();
-            return data.result === 'ok';
-        } catch (err) {
-            console.error('Delete error:', err);
-            return false;
-        }
+        window.open('https://console.cloudinary.com/console/media_library/search?q=' + encodeURIComponent(publicId || ''), '_blank', 'noopener');
+        return true;
     }
 
     async function deleteFile(file) {
-        if (!confirm(`Är du säker på att du vill ta bort "${file.filename}" permanent från Cloudinary?`)) return;
-        
-        showToast(`🗑️ Tar bort ${file.filename}...`);
-        const success = await deleteFromCloudinary(file.publicId);
+        if (!confirm(`Ta bort "${file.filename}" ur listan?\n\nFilen ligger kvar i Cloudinary. Vill du radera den permanent öppnas Cloudinarys konsol (inloggning krävs).`)) return;
+        const success = true;
+        if (confirm('Öppna Cloudinarys konsol för att radera filen permanent?')) await deleteFromCloudinary(file.publicId);
         if (success) {
             allFiles = allFiles.filter(f => f.publicId !== file.publicId);
             saveToLocalStorage();
@@ -569,7 +601,7 @@
             } else {
                 renderTree();
             }
-            showToast(`✅ ${file.filename} borttagen`);
+            showToast(`✅ ${file.filename} borttagen ur listan`);
         } else {
             showToast(`❌ Kunde inte ta bort ${file.filename}`, true);
         }
